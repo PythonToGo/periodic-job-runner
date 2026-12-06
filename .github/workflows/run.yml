@@ -1,0 +1,29 @@
+name: run
+on:
+  workflow_dispatch:
+    inputs:
+      test:
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: run
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 run.py
+        env:
+          CHECK_URL: ${{ secrets.CHECK_URL }}
+          ME: ${{ secrets.ME }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          STATE_KEY: ${{ secrets.STATE_KEY }}
+          TEST: ${{ inputs.test }}
+          GH_TOKEN: ${{ github.token }}
