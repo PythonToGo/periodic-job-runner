@@ -25,11 +25,11 @@ def once(st):
         if st['cur'].get(o)==i: continue
         seen=st['hist'].setdefault(o,[])
         if i not in seen: seen.append(i)
-        push(f'{len(seen)}차제출, {o} 현재 {k}등 (H {h}), {ME} 현재 {us}등','새 제출')
+        push(f'{len(seen)}차제출, {o} 현재 {k}등 (H {h}), {ME} 현재 {us}등','New submission')
         st['cur'][o]=i; save(st); n+=1
     return n
 def main():
-    if os.environ.get('TEST')=='true': push('테스트: 감시가 연결됐습니다','테스트')
+    if os.environ.get('TEST')=='true': push('테스트: 감시가 연결됐습니다','Test')
     st=load(); t0=time.time(); nxt=t0
     while time.time()-t0<float(os.environ.get('LOOP_SEC','20700')):
         if datetime.datetime.now(datetime.timezone.utc)>END: print('closed'); return
