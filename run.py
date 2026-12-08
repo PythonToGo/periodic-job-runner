@@ -1,5 +1,5 @@
 import json,os,sys,time,subprocess,urllib.request,datetime,base64,hashlib
-U=os.environ['CHECK_URL']; ME=os.environ['ME']; TOPIC=os.environ['NTFY_TOPIC']; KEY=os.environ['STATE_KEY']
+U=os.environ['CHECK_URL']; U+=('&' if '?' in U else '?')+'page_size=500'; ME=os.environ['ME']; TOPIC=os.environ['NTFY_TOPIC']; KEY=os.environ['STATE_KEY']
 END=datetime.datetime(2026,12,9,0,10,tzinfo=datetime.timezone.utc)
 UA={'User-Agent':'periodic-check','Accept':'application/json'}
 def push(msg,title=None):
